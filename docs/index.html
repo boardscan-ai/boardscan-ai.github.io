@@ -38,8 +38,6 @@ nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:
 .bar button:hover{background:#efefec}.bar button[aria-pressed=true]{background:#121213;color:#fff}
 .out{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:14px 12px;background:#c9c9c4}
 .lcd{flex:1 1 230px;background:var(--lcd);color:#fff;font:30px/1.05 VT323,monospace;padding:10px 14px;border:6px solid #121213;border-radius:4px;white-space:pre;min-height:88px}
-.led{display:grid;justify-items:center;gap:4px;font-size:14px}.led i{width:22px;height:22px;border-radius:50%;background:#8d8d88;border:2px solid #121213}
-.led.g.on i{background:#2ee66b;box-shadow:0 0 14px #2ee66b}.led.r.on i{background:#ff2f2f;box-shadow:0 0 14px #ff2f2f}
 .patch{text-align:center;font-size:14px}.patch svg{display:block;width:76px;height:76px;background:#fff;border:2px solid #121213}
 .cap{font-size:14px;color:var(--mute);margin-top:10px!important;max-width:none}
 @media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
@@ -48,8 +46,8 @@ nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:
 <header class="hero" id="top"><div class="in">
   <div>
     <h1>BoardScan finds the fault on a bare circuit board and names it</h1>
-    <p>A laptop, its webcam and an Arduino. Put a board in front of the camera, press the button, and it shows PASS or the defect it found, then pushes bad boards into a reject bin.</p>
-    <p>Pick a defect to see what the station does with it.</p>
+    <p>A laptop, its webcam and an ESP32. Put a board in front of the camera and it is compared with a good one, checked by YOLO, and marked PASS or FAIL.</p>
+    <p>Pick a defect to see how it is found.</p>
   </div>
   <div>
     <div class="station">
@@ -58,7 +56,6 @@ nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:
       <div class="bar" id="defects" role="group" aria-label="Board to scan"></div>
       <div class="out">
         <div class="lcd" id="lcd" aria-live="polite"></div>
-        <div class="led g" id="lg"><i></i>Pass</div><div class="led r" id="lr"><i></i>Fail</div>
         <div class="patch"><svg id="p1" aria-hidden="true"></svg>Reference</div>
         <div class="patch"><svg id="p2" aria-hidden="true"></svg>Scan</div>
       </div>
@@ -87,17 +84,17 @@ nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:
 @media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.arr{max-width:none}.arr b{transform:rotate(90deg)}}
 </style>
 <section class="band" id="how"><div class="in">
-  <h2>One button press, one verdict</h2>
+  <h2>One photo, one verdict</h2>
   <div class="flow">
-    <div class="box"><h3>Board and webcam</h3><ul><li>A photo of a defect-free board is saved first as the reference.</li><li>The button tells the laptop to scan.</li><li>The laptop webcam takes a picture of the board being checked.</li></ul></div>
-    <div class="arr"><b>→</b><span><code>SCAN</code> and photo</span></div>
+    <div class="box"><h3>Board and webcam</h3><ul><li>A photo of a defect-free board is saved first as the reference.</li><li>The laptop webcam takes a picture of the board being checked.</li></ul></div>
+    <div class="arr"><b>→</b><span>Photo</span></div>
     <div class="box main"><h3>Laptop</h3><ol><li>OpenCV compares the photo with the saved reference using <code>cv2.absdiff()</code>.</li><li>Everything that matches disappears, which leaves a difference image.</li><li>The difference image goes to the trained YOLO model.</li><li>YOLO marks each defect it finds, and the system decides PASS or FAIL.</li></ol></div>
-    <div class="arr"><b>→</b><code>FAIL,short,0.93</code></div>
-    <div class="box"><h3>Arduino Uno</h3><ul><li>Shows the result on the LCD.</li><li>Lights the green or red LED.</li><li>Turns the servo flap to push a failed board into the bin.</li></ul></div>
+    <div class="arr"><b>→</b><span>PASS or FAIL</span></div>
+    <div class="box"><h3>ESP32</h3><ul><li>Gets the result from the laptop.</li><li>Uses an LED to signal it.</li></ul></div>
   </div>
   <div class="verd">
     <div><h3>Pass</h3><p>YOLO finds no defects in the difference image.</p></div>
-    <div><h3>Fail</h3><p>YOLO finds at least one defect. The station shows its name.</p></div>
+    <div><h3>Fail</h3><p>YOLO finds at least one defect and names it.</p></div>
   </div>
 </div></section>
 
@@ -152,7 +149,7 @@ table{border-collapse:collapse;width:100%;margin-top:30px}th,td{text-align:left;
 <section class="band blue" id="station"><div class="in">
   <h2>The station</h2>
   <div class="st"><div class="media" id="photo">Photo of the station to be added</div><div class="media" id="video">Demo video to be added</div></div>
-  <p class="parts">A laptop with its webcam, an Arduino Uno, a 16x2 LCD, a green and a red LED, a push button and a servo that moves the reject flap.</p>
+  <p class="parts">A laptop with its webcam, an ESP32 and an LED.</p>
 </div></section>
 
 <style>
@@ -181,7 +178,7 @@ const SITE = {
     ['Haamia Farooq', 'Dataset', 'Preparing the defect images used for training'],
     ['Valeeja Khurram', 'YOLO model', 'Training and testing YOLOv8n'],
     ['Aliha Gilani', 'Vision pipeline', 'Webcam capture and comparison with the reference in OpenCV'],
-    ['Haroon Khalid', 'Embedded', 'Arduino sketch, wiring, LCD, LEDs and servo'],
+    ['Haroon Khalid', 'Embedded', 'ESP32 code, wiring and LED'],
     ['Naba Raheel', 'Documentation', 'Report, project documents and website']
   ]
 };
@@ -225,7 +222,6 @@ function draw() {
   $('board').innerHTML = view === 'reference' ? scan({}) : (view === 'scan' ? scan(d) : diff(d)) + (bad ? box(d) : '');
   $('board').setAttribute('aria-label', `${views[view]}, ${d.t.toLowerCase()}`);
   $('lcd').textContent = bad ? `FAIL: ${lcdName[cur] || cur}\nconf 93%` : 'PASS\nBoard OK';
-  $('lg').classList.toggle('on', !bad); $('lr').classList.toggle('on', bad);
   const [x, y] = d.at;
   for (const [id, s] of [['p1', scan({})], ['p2', scan(d)]]) { $(id).setAttribute('viewBox', `${x - 32} ${y - 32} 64 64`); $(id).innerHTML = s; }
   for (const b of document.querySelectorAll('.bar button')) b.setAttribute('aria-pressed', b.dataset.k === cur || b.dataset.k === view);
