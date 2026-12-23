@@ -40,7 +40,7 @@ nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:
 .cap{font-size:14px;color:var(--mute);margin-top:10px!important;max-width:none}
 @media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav aria-label="Main"><a href="#top">BOARDScan</a><a href="#how">How it works</a><a href="#ai">The AI</a><a href="#results">Dataset</a><a href="#demo">Demo</a><a href="#team">Team</a></nav>
+<nav aria-label="Main"><a href="#top">BOARDScan</a><a href="#how">How it works</a><a href="#ai">The AI</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="#team">Team</a></nav>
 <header class="hero" id="top"><div class="in">
   <div>
     <h1>BOARDScan finds defects on a circuit board and marks where they are</h1>
@@ -85,7 +85,7 @@ nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:
     <div class="arr"><b>→</b><span>Test image</span></div>
     <div class="box main"><h3>Laptop</h3><ol><li>Lines the test image up with the saved reference.</li><li>OpenCV takes the absolute difference with <code>cv2.absdiff()</code>.</li><li>The YOLO model looks for defect regions in the difference image.</li><li>The laptop decides PASS or FAIL.</li></ol></div>
     <div class="arr"><b>→</b><span>PASS or FAIL over USB</span></div>
-    <div class="box"><h3>ESP32</h3><ul><li>Receives the result over USB serial.</li><li>Lights one LED on the breadboard for PASS and another for FAIL.</li></ul></div>
+    <div class="box"><h3>ESP32</h3><ul><li>Receives the result over USB serial.</li><li>Lights one red LED on the breadboard for PASS and a second red LED for FAIL.</li></ul></div>
   </div>
   <div class="verd">
     <div><h3>Pass</h3><p>YOLO detects nothing above the 0.40 confidence threshold.</p></div>
@@ -125,7 +125,15 @@ table{border-collapse:collapse;width:100%;margin-top:30px}th,td{text-align:left;
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 11em}.stack td::before{content:attr(data-l);float:left;width:10.5em;margin-left:-11em;font-weight:400;color:var(--mute)}}
 </style>
 <section class="band res" id="results"><div class="in">
-  <h2>1,500 DeepPCB images, split 70, 15 and 15 percent</h2>
+  <h2>It found 82% of the defects in 225 test images</h2>
+  <p>The trained model was tested on 225 DeepPCB images, kept apart for testing, with 1,484 marked defects.</p>
+  <dl class="nums" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px 32px;margin-top:30px">
+    <div><dt>85.6%</dt><dd>precision: how many of the marked spots were real defects</dd></div>
+    <div><dt>82.3%</dt><dd>recall: how many of the real defects were found</dd></div>
+    <div><dt>0.891</dt><dd>mAP50: overall detection score, counting a box that overlaps the defect by at least half</dd></div>
+    <div><dt>0.469</dt><dd>mAP50-95: the same score, averaged over stricter overlaps</dd></div>
+  </dl>
+  <h3 class="sub">1,500 DeepPCB images, split 70, 15 and 15 percent</h3>
   <p>Each pair has a defect-free template and a test image with possible defects. A difference image is made from each pair, and bounding boxes mark where the defects are.</p>
   <table><thead><tr><th>Used for</th><th>Images</th><th>Defect boxes</th></tr></thead><tbody>
     <tr><td>Training</td><td>1,050</td><td>7,036</td></tr>
@@ -140,7 +148,7 @@ table{border-collapse:collapse;width:100%;margin-top:30px}th,td{text-align:left;
   </div>
   <h3 class="sub">Limits</h3>
   <div class="lim">
-    <div><h3>One defect class</h3><p>It locates defects but doesn’t name the type.</p></div>
+    <div><h3>Missed and unnamed defects</h3><p>It locates defects but doesn’t name the type, and it missed about 18% of them in testing.</p></div>
     <div><h3>Whole sheet in view</h3><p>All four corner markers must be visible to the webcam.</p></div>
     <div><h3>One reference per design</h3><p>Each board design needs its own defect-free image.</p></div>
   </div>
