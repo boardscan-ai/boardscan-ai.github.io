@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoardScan project site</title>
+<meta name="claude:search" content="One-page project website for BoardScan, an AI inspection station for bare printed circuit boards. Visitors pick a defect on a drawn board and see the scan, the difference image and the PASS or FAIL display, then read how it works, the CNN, test results, limits and team roles. White page with black copper traces, LCD blue and red. Also a student project landing page or PCB defect detector showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&family=VT323&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121213);--ink:light-dark(#121213,#f3f3f1);--mute:light-dark(#55565a,#b2b2b0);--line:light-dark(#d6d6d3,#3a3a3c);--soft:light-dark(#efefec,#1e1e20);--red:light-dark(#d3141c,#ff6b66);--lcd:#1d3fd0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:23px;line-height:1.15}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}code{font-size:.92em;overflow-wrap:anywhere}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.blue{background:var(--lcd);color:#fff}.soft{background:var(--soft)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:8px max(5vw,16px)}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:auto}
+.hero{padding:clamp(20px,3vw,40px) max(5vw,16px) clamp(40px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{margin-top:18px;font-size:19px}
+.station{background:#dcdcd8;color:#121213;border-radius:10px;overflow:hidden}
+#board{display:block;width:100%;height:auto;background:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.bar button{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid #121213;border-radius:6px;background:#fff;color:#121213;cursor:pointer}
+.bar button:hover{background:#efefec}.bar button[aria-pressed=true]{background:#121213;color:#fff}
+.out{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:14px 12px;background:#c9c9c4}
+.lcd{flex:1 1 230px;background:var(--lcd);color:#fff;font:30px/1.05 VT323,monospace;padding:10px 14px;border:6px solid #121213;border-radius:4px;white-space:pre;min-height:88px}
+.led{display:grid;justify-items:center;gap:4px;font-size:14px}.led i{width:22px;height:22px;border-radius:50%;background:#8d8d88;border:2px solid #121213}
+.led.g.on i{background:#2ee66b;box-shadow:0 0 14px #2ee66b}.led.r.on i{background:#ff2f2f;box-shadow:0 0 14px #ff2f2f}
+.patch{text-align:center;font-size:14px}.patch svg{display:block;width:76px;height:76px;background:#fff;border:2px solid #121213}
+.cap{font-size:14px;color:var(--mute);margin-top:10px!important;max-width:none}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="Main"><a href="#top">BoardScan</a><a href="#how">How it works</a><a href="#ai">The AI</a><a href="#results">Results</a><a href="#station">Station</a><a href="#team">Team</a></nav>
+<header class="hero" id="top"><div class="in">
+  <div>
+    <h1>BoardScan finds the fault on a bare circuit board and names it</h1>
+    <p>A phone, a laptop and an Arduino in a shoebox. Put a board in the tray, press the button, and it shows PASS or the defect it found, then pushes bad boards into a reject bin.</p>
+    <p>Pick a defect to see what the station does with it.</p>
+  </div>
+  <div>
+    <div class="station">
+      <div class="bar" id="views" role="group" aria-label="Image to show"></div>
+      <svg id="board" viewBox="0 0 640 410" role="img" aria-label="Copper traces on a bare board"></svg>
+      <div class="bar" id="defects" role="group" aria-label="Board to scan"></div>
+      <div class="out">
+        <div class="lcd" id="lcd" aria-live="polite"></div>
+        <div class="led g" id="lg"><i></i>Pass</div><div class="led r" id="lr"><i></i>Fail</div>
+        <div class="patch"><svg id="p1" aria-hidden="true"></svg>Reference</div>
+        <div class="patch"><svg id="p2" aria-hidden="true"></svg>Scan</div>
+      </div>
+    </div>
+    <p class="cap">Illustration only. The board is drawn, the 93% confidence is a sample value, and no model runs on this page.</p>
+  </div>
+</div></header>
+
+<style>
+.prob .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 64px;align-items:start}
+.prob p+p{margin-top:14px}
+</style>
+<section class="band blue prob"><div class="in">
+  <h2>Checking boards by eye is slow and easy to get wrong</h2>
+  <div><p>Broken traces, shorts and stray copper are small, and one missed fault can ruin a finished circuit. Industrial optical inspection machines catch them, but electronics students, university labs and hobby workshops can’t usually afford one.</p>
+  <p>BoardScan does the same kind of check with parts a student already has. It also names the defect, so you know what to fix.</p></div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,3fr) auto minmax(0,5fr) auto minmax(0,3fr);gap:14px;align-items:stretch;margin-top:36px}
+.box{border:2px solid var(--ink);border-radius:8px;padding:20px}
+.box ul,.box ol{margin:12px 0 0;padding-left:20px}.box li+li{margin-top:8px}
+.arr{display:grid;place-content:center;justify-items:center;font-size:15px;max-width:130px;text-align:center}.arr code{white-space:nowrap;font-size:14px}.arr b{font-size:34px;line-height:1;font-weight:400;color:var(--red)}
+.main{background:var(--ink);color:var(--bg)}
+.verd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 40px;margin-top:36px}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.arr{max-width:none}.arr b{transform:rotate(90deg)}}
+</style>
+<section class="band" id="how"><div class="in">
+  <h2>One button press, one verdict</h2>
+  <div class="flow">
+    <div class="box"><h3>Tray and phone</h3><ul><li>The board sits against a corner stop inside the lit box.</li><li>The button tells the laptop to scan.</li><li>The phone looks straight down through a hole in the lid.</li></ul></div>
+    <div class="arr"><b>→</b><span><code>SCAN</code> and photo</span></div>
+    <div class="box main"><h3>Laptop</h3><ol><li>Crops the tray and lines the photo up with a saved picture of a good board.</li><li>Turns both into black-and-white copper masks.</li><li>Subtracts one from the other. Each leftover blob is a possible defect.</li><li>Sends each blob to the CNN, which returns a defect name and a confidence.</li></ol></div>
+    <div class="arr"><b>→</b><code>FAIL,short,0.93</code></div>
+    <div class="box"><h3>Arduino Uno</h3><ul><li>Shows the result on the LCD.</li><li>Lights the green or red LED.</li><li>Turns the servo flap to push a failed board into the bin.</li></ul></div>
+  </div>
+  <div class="verd">
+    <div><h3>Pass</h3><p>No defects are left after the CNN has thrown out harmless differences.</p></div>
+    <div><h3>Fail</h3><p>At least one defect has a confidence of 80% or more. The surest one is shown.</p></div>
+    <div><h3>Unsure</h3><p>Something looks wrong but confidence is under 80%, so a person checks the board.</p></div>
+  </div>
+</div></section>
+
+<style>
+.ai{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;margin-top:30px}
+.ai ol{margin:0;padding-left:22px;max-width:66ch}.ai li+li{margin-top:12px}
+.nums{display:grid;gap:18px;align-content:start;margin:0}.nums div{border-top:2px solid var(--ink);padding-top:10px}.nums dt{font:600 48px/1 "Barlow Semi Condensed",sans-serif}.nums dd{margin:4px 0 0}
+@media(max-width:760px){.ai{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band soft" id="ai"><div class="in">
+  <h2>Subtraction finds a difference, the CNN says what it is</h2>
+  <div class="ai">
+    <ol>
+      <li>It is a small convolutional neural network with six convolution layers, trained from scratch on a laptop CPU.</li>
+      <li>It learned from DeepPCB, a public set of 1,500 image pairs, each a defective board and its clean template.</li>
+      <li>It sees two 64 by 64 crops together, the scan and the reference, so it knows what the copper should look like.</li>
+      <li>It picks one of seven answers: open, short, mouse bite, spur, spurious copper, pin-hole, or none for harmless noise.</li>
+      <li>The live model also trained on simulated phone photos, with blur, noise and uneven light, to prepare it for a real camera.</li>
+    </ol>
+    <dl class="nums">
+      <div><dt>98.7%</dt><dd>accuracy on DeepPCB test patches, for the model trained only on DeepPCB</dd></div>
+      <div><dt>95.9%</dt><dd>for the live model, tested with simulated phone patches mixed in</dd></div>
+      <div><dt>290,000</dt><dd>weights, roughly. Small enough to run without a GPU</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;margin-top:30px}th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:2px solid var(--ink);font-weight:600}td{font-variant-numeric:tabular-nums}
+.live td{font-weight:600}.res p{margin-top:16px}
+.lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 48px;margin-top:28px}.lim p{margin-top:6px}
+.sub{margin-top:56px;font-size:30px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 11em}.stack td::before{content:attr(data-l);float:left;width:10.5em;margin-left:-11em;font-weight:400;color:var(--mute)}}
+</style>
+<section class="band res" id="results"><div class="in">
+  <h2>Strong on DeepPCB images, weaker on phone photos</h2>
+  <p>The full pipeline was run on 100 random DeepPCB test pairs, each shifted and turned slightly first. The same test was repeated on simulated phone photos.</p>
+  <table class="stack"><thead><tr><th>Test images</th><th>Model</th><th>Defects found</th><th>Named correctly</th><th>Bad boards failed</th><th>Good boards passed</th></tr></thead><tbody id="rows"></tbody></table>
+  <p>The live model, in bold, runs the station. It misses more small defects, but on simulated phone photos it passes 88 good boards in 100 where the other passes 58.</p>
+  <p><strong>Real boards have not been tested yet.</strong> Results from the finished station will be added here.</p>
+  <h3 class="sub">What it can’t do</h3>
+  <div class="lim">
+    <div><h3>Very small defects</h3><p>A phone captures about a third of DeepPCB’s detail, so faults under about 0.3 mm may not show.</p></div>
+    <div><h3>Finished boards</h3><p>It checks copper on bare boards. Solder mask, printed labels and soldered parts don’t match its training.</p></div>
+    <div><h3>Mixed designs</h3><p>Each design needs its own reference photo, retaken if the phone or the lighting moves.</p></div>
+  </div>
+</div></section>
+
+<style>
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 48px;margin-top:30px}
+.media{aspect-ratio:16/10;background:#17309f;border-radius:8px;display:grid;place-content:center;text-align:center;padding:20px;overflow:hidden}
+.media:has(img,video){padding:0;display:block}.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.parts{margin-top:32px;font-size:19px;max-width:80ch}
+</style>
+<section class="band blue" id="station"><div class="in">
+  <h2>Built in a shoebox</h2>
+  <div class="st"><div class="media" id="photo">Photo of the station to be added</div><div class="media" id="video">Demo video to be added</div></div>
+  <p class="parts">An Android phone, a laptop, an Arduino Uno, a 16x2 LCD, two LEDs, a push button, an MG90S servo and a USB light strip behind white paper. The tray stop is cardboard and the reject flap is ice-cream sticks.</p>
+</div></section>
+
+<style>
+.team{list-style:none;margin:30px 0 0;padding:0}.team li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,6fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}.team span{color:var(--mute)}
+@media(max-width:640px){.team li{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:2px solid var(--ink)}footer .in{display:grid;gap:10px}
+</style>
+<section class="band" id="team"><div class="in">
+  <h2>Who built what</h2>
+  <ul class="team" id="people"></ul>
+</div></section>
+<footer class="band" style="padding-block:32px"><div class="in">
+  <p>BoardScan is a course project for Artificial Intelligence (EC-210). <span id="repo"></span></p>
+  <p>Trained on the <a href="https://github.com/tangsanli5201/DeepPCB">DeepPCB dataset</a>, which is for research use only, from the paper “On-line PCB Defect Detector On A New PCB Defect Dataset”.</p>
+</div></footer>
+
+<script>
+/* ===== EDIT THIS PART =====
+   Put your photo and video in the same folder as this file, then type their names here.
+   Leave anything you don't have yet as ''. */
+const SITE = {
+  photo: '',   // e.g. 'station.jpg'
+  video: '',   // e.g. 'demo.mp4'
+  repo:  '',   // e.g. 'https://github.com/yourname/boardscan'
+  team: [      // name, role, what they did
+    ['', 'Dataset', 'DeepPCB, training patches and the phone photo simulation'],
+    ['', 'CNN', 'Network design, training and accuracy tests'],
+    ['', 'Vision pipeline', 'Alignment, copper masks, subtraction and the confidence check'],
+    ['', 'Embedded', 'Arduino sketch, wiring, LCD, LEDs and servo'],
+    ['', 'Build and docs', 'Shoebox, lighting, testing, report and website']
+  ]
+};
+/* ===== END OF EDIT PART ===== */
+{
+const $ = id => document.getElementById(id);
+const el = (tag, props) => Object.assign(document.createElement(tag), props);
+
+if (SITE.photo) $('photo').replaceChildren(el('img', {src: SITE.photo, alt: 'The BoardScan station'}));
+if (SITE.video) $('video').replaceChildren(el('video', {src: SITE.video, controls: true}));
+if (SITE.repo) $('repo').append(el('a', {href: SITE.repo, textContent: 'Code on GitHub'}));
+for (const [name, role, did] of SITE.team) {
+  const li = el('li', {});
+  li.append(el('h3', {textContent: role}), el('span', {textContent: name || 'Name to be added'}), el('div', {textContent: did}));
+  $('people').append(li);
+}
+
+const results = [
+  ['DeepPCB pairs', 'DeepPCB only', '97.1%', '94.9%', '100 of 100', '100 of 100'],
+  ['DeepPCB pairs', 'Live model', '76.3%', '72.9%', '97 of 100', '100 of 100'],
+  ['Simulated phone photos', 'DeepPCB only', '85.0%', '82.2%', '100 of 100', '58 of 100'],
+  ['Simulated phone photos', 'Live model', '46.4%', '44.7%', '82 of 100', '88 of 100']
+];
+const heads = [...document.querySelectorAll('#results th')].map(t => t.textContent);
+$('rows').innerHTML = results.map(r => `<tr class="${r[1] === 'Live model' ? 'live' : ''}">${r.map((c, i) => `<td data-l="${heads[i]}">${c}</td>`).join('')}</tr>`).join('');
+
+/* The drawn board: traces, pads, and one shape per defect (add = extra copper, cut = missing copper) */
+const traces = ['M40 60H210L260 110H430L470 70H600', 'M40 110H180L230 160H600', 'M40 160H150L200 210H380L420 250H600', 'M40 210H120L170 260H340L380 300H600', 'M40 260H90L140 310H300L340 350H600', 'M40 360H250', 'M500 115H600', 'M465 205H600'];
+const pads = [[40,60],[40,110],[40,160],[40,210],[40,260],[40,360],[250,360],[600,70],[600,115],[600,160],[600,205],[600,250],[600,300],[600,350],[500,115],[465,205]];
+const defects = {
+  good: {t: 'Good board', at: [320, 160]},
+  open: {t: 'Open', at: [338, 160], cut: '<path d="M329 148L333 172H349L345 148Z"/>'},
+  short: {t: 'Short', at: [345, 135], add: '<path d="M339 108L352 108L349 135L353 163H338L342 135Z"/>'},
+  mousebite: {t: 'Mouse bite', at: [290, 212], cut: '<circle cx="290" cy="219" r="8"/>'},
+  spur: {t: 'Spur', at: [250, 244], add: '<path d="M238 256L247 232L254 233L263 256Z"/>'},
+  spurious: {t: 'Spurious copper', at: [480, 325], add: '<path d="M468 326Q470 315 482 317T493 326T480 334T468 326Z"/>'},
+  pinhole: {t: 'Pin-hole', at: [540, 70], cut: '<circle cx="540" cy="70" r="4"/>'}
+};
+const lcdName = {spurious: 'spurious', pinhole: 'pin-hole'};
+const copper = c => `<g fill="none" stroke="${c}" stroke-width="16" stroke-linejoin="round">${traces.map(d => `<path d="${d}"/>`).join('')}</g><g fill="${c}">${pads.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17"/>`).join('')}</g>`;
+const holes = pads.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#fff"/>`).join('');
+const scan = d => copper('#121213') + holes + `<g fill="#121213">${d.add || ''}</g><g fill="#fff">${d.cut || ''}</g>`;
+const diff = d => `<defs><mask id="cu" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="410">${copper('#fff')}</mask></defs><g opacity=".13">${copper('#121213')}${holes}</g><g fill="#d3141c">${d.add || ''}</g><g fill="#d3141c" mask="url(#cu)">${d.cut || ''}</g>`;
+const box = d => { const [x, y] = d.at; return `<rect x="${x - 30}" y="${y - 30}" width="60" height="60" fill="none" stroke="#d3141c" stroke-width="4"/>`; };
+const views = {reference: 'Good reference', scan: 'Scan', diff: 'Difference'};
+let cur = 'short', view = 'scan';
+
+function draw() {
+  const d = defects[cur], bad = cur !== 'good';
+  $('board').innerHTML = view === 'reference' ? scan({}) : (view === 'scan' ? scan(d) : diff(d)) + (bad ? box(d) : '');
+  $('board').setAttribute('aria-label', `${views[view]}, ${d.t.toLowerCase()}`);
+  $('lcd').textContent = bad ? `FAIL: ${lcdName[cur] || cur}\nconf 93%` : 'PASS\nBoard OK';
+  $('lg').classList.toggle('on', !bad); $('lr').classList.toggle('on', bad);
+  const [x, y] = d.at;
+  for (const [id, s] of [['p1', scan({})], ['p2', scan(d)]]) { $(id).setAttribute('viewBox', `${x - 32} ${y - 32} 64 64`); $(id).innerHTML = s; }
+  for (const b of document.querySelectorAll('.bar button')) b.setAttribute('aria-pressed', b.dataset.k === cur || b.dataset.k === view);
+}
+const buttons = (id, items, pick) => {
+  for (const [k, t] of items) { const b = el('button', {type: 'button', textContent: t, onclick: () => { pick(k); draw(); }}); b.dataset.k = k; $(id).append(b); }
+};
+buttons('views', Object.entries(views), k => { view = k; });
+buttons('defects', Object.entries(defects).map(([k, d]) => [k, d.t]), k => { cur = k; if (view === 'reference') view = 'scan'; });
+draw();
+}
+</script>
+</body>
+</html>
