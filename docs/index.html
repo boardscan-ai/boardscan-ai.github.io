@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BoardScan project site</title>
-<meta name="claude:search" content="One-page project website for BoardScan, an AI inspection station for bare printed circuit boards that compares each board with a good one using OpenCV and finds defects with YOLOv8n. Visitors pick a defect on a drawn board and see the scan, the difference image and the PASS or FAIL display, then read how it works, its limits and the team. White page with black copper traces, LCD blue and red.">
+<title>BOARDScan project site</title>
+<meta name="claude:search" content="One-page project website for BOARDScan, an AI-based PCB defect inspection system. It compares a webcam picture of a board with a defect-free reference in OpenCV and finds defect regions with YOLOv8n. Shows real PASS and FAIL results, how it works, the DeepPCB dataset split, demo videos and the team. White page with black copper shapes, blue bands, green and red result banners.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&family=VT323&display=swap">
 <style>
@@ -31,36 +31,27 @@ nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:
 .hero{padding:clamp(20px,3vw,40px) max(5vw,16px) clamp(40px,5vw,72px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero p{margin-top:18px;font-size:19px}
-.station{background:#dcdcd8;color:#121213;border-radius:10px;overflow:hidden}
-#board{display:block;width:100%;height:auto;background:#fff}
-.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
-.bar button{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid #121213;border-radius:6px;background:#fff;color:#121213;cursor:pointer}
-.bar button:hover{background:#efefec}.bar button[aria-pressed=true]{background:#121213;color:#fff}
-.out{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:14px 12px;background:#c9c9c4}
-.lcd{flex:1 1 230px;background:var(--lcd);color:#fff;font:30px/1.05 VT323,monospace;padding:10px 14px;border:6px solid #121213;border-radius:4px;white-space:pre;min-height:88px}
-.patch{text-align:center;font-size:14px}.patch svg{display:block;width:76px;height:76px;background:#fff;border:2px solid #121213}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
+.shots figure{margin:0;background:#1f2024;color:#fff;border-radius:8px;overflow:hidden}
+.shots b{display:block;text-align:center;font:600 clamp(34px,6vw,72px)/1.5 "Barlow Semi Condensed",sans-serif}
+.shots figcaption{text-align:center;padding:12px 8px;font-size:16px}
+.shots img{display:block;width:calc(100% - 24px);height:auto;margin:0 12px 12px;background:#fff}
+.ok{background:#268a40}.no{background:#d32a2a}
 .cap{font-size:14px;color:var(--mute);margin-top:10px!important;max-width:none}
 @media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav aria-label="Main"><a href="#top">BoardScan</a><a href="#how">How it works</a><a href="#ai">The AI</a><a href="#results">Results</a><a href="#station">Station</a><a href="#team">Team</a></nav>
+<nav aria-label="Main"><a href="#top">BOARDScan</a><a href="#how">How it works</a><a href="#ai">The AI</a><a href="#results">Dataset</a><a href="#demo">Demo</a><a href="#team">Team</a></nav>
 <header class="hero" id="top"><div class="in">
   <div>
-    <h1>BoardScan finds the fault on a bare circuit board and names it</h1>
-    <p>A laptop, its webcam and an ESP32. Put a board in front of the camera and it is compared with a good one, checked by YOLO, and marked PASS or FAIL.</p>
-    <p>Pick a defect to see how it is found.</p>
+    <h1>BOARDScan finds defects on a circuit board and marks where they are</h1>
+    <p>An AI-based PCB inspection system. A laptop webcam captures the test board, OpenCV compares it with a defect-free reference, and our trained YOLO model finds the defects.</p>
   </div>
   <div>
-    <div class="station">
-      <div class="bar" id="views" role="group" aria-label="Image to show"></div>
-      <svg id="board" viewBox="0 0 640 410" role="img" aria-label="Copper traces on a bare board"></svg>
-      <div class="bar" id="defects" role="group" aria-label="Board to scan"></div>
-      <div class="out">
-        <div class="lcd" id="lcd" aria-live="polite"></div>
-        <div class="patch"><svg id="p1" aria-hidden="true"></svg>Reference</div>
-        <div class="patch"><svg id="p2" aria-hidden="true"></svg>Scan</div>
-      </div>
+    <div class="shots">
+      <figure><b class="ok">PASS</b><figcaption>PCB B: No defects found</figcaption><img width="330" height="330" alt="Copper pattern of PCB B with no defects marked" src="data:image/webp;base64,UklGRtICAABXRUJQVlA4TMYCAAAvSUFSAAm2bSM5Gpd9/xXv7jng84j+TwBrgoNJgiTcPIP0FPktMOEBIGZQtbKbATbb7xwzJN3VdEjuMR2ie0yHJ3LFbpLC6IIHJoUX3MgBdElDDF1yywrfkW2OvuN2mM/4HT+k8QfsY8mOSR4xyWTN5QNgb0gitSZREsCtkLSXLJEE5J1wy4Pr2r4H3/Pgex78gPoXNHrLOOYtX1htDOgRP/KxvqH/M5kTPOGiNySSL+FTQHDbRpKE/f+j7925My6ndjqQ93//wxHbSIo0vQyDzX18v/fnSvDGnAQmczPgRzvuFJgbQzivv5nJdVp0vVQbVNu7jpi4fKNnASUTsxNAdGTxUXdkgsP4LuLNEdZPkgGVqIIdyKszw7PtLxTYSKH6a4rVX9HMCXDTsVLSB7X3QTyZ0t/unphyc0x5chr8hv4+OQ2emSnRWEpEaO8SuhuT4ylR5epMX/5CTgYaMsNpZRwpLRiktARxpf0dgwXO+Vf1FJNN7prouEJ7Nhz9EAEdLdMoPChuyk323HdNQEh7ACGRHxNaVBhL8mUtAiSx6WPiG3C9QxJ+luhok+oK8ntKcZVDGa1Q9rgGhHTN49ftoy1XClVZjXELReu4dtkxRxIwlqTPlEQ82F40mpzc0if0ix1f7lPu3LJ6LxfZRirhsOiGwDrPqbHzIuPh7LTvAYOQipsjhXdWF08QZp1T45NilYDUp6KkUm0q5Z1PBYcQUi3NsxAXlKfKoKkhRx0XRUgfBZpaQyl60CNxzGsGiXLNdSqISsyR8lAQ6Vxf6BwV6iTnPOs344wHVixjbpFYXWH2YmBe0wNCBt1ekb8ZWFc6OrZJnWmXPZPWVHkipIXNPhmp+IfDjfAyd/DWYUviXLYiCUN3G2Nb1c6LoKf+Zo6ZgDn0g6OnSF20jHhGyb+IINtOVH7TYXdx5BDHkdI2YieOGh/OMA=="></figure>
+      <figure><b class="no">FAIL</b><figcaption>PCB B: 10 defects found</figcaption><img width="330" height="330" alt="The same copper pattern with ten defects marked by red boxes" src="data:image/webp;base64,UklGRjQFAABXRUJQVlA4TCcFAAAvSUFSAE0wahtJUqeqf8Uf8dy7BCL6PwE87CWH/UQnfYMWGUE7pz1D0uxh9wx4Rvequ/sN9Jd6hqQr3qH7ifdoPfCqhyQ1XkkSJHeVPtAttR8FIEmkqtIAL5Sln1lTNi8J4BtmzEmSC7ZCOL4jSR9Kzmz7jrpPfA3o3rNtBp1VlQjRQtMq+6SpskmvPFAXpoM0KGhm3wGSHPBgqZDB0ye2mX7I3/GRdc1HnmhPkm54IeknjNpMinFoyFbQnlTT4VDjZ5L8yNB3JJ1I30IXeOCgGEmS3Eiy1QOrv2ALPfYliLc60MTcVVpadwsEko32x8hISJAY+b/WGLAg2WnDqIwpbgEMkmhJPn9W7ozfKoNDb08v75yqu2XKYfeLmnRUnqCBTFCk45M3eipvqqmYAMjJjEySkjQ5QaM45roAfUBCXhcROgCE7+TIHGPggzFGrsD5M/VvpsjiKGVBYr3Aj3+XURMJDJd5OTYYsoMUElY+qKMz9uhNag1qjdnfBy5znIK25XCsWPP/8b2myRKXTOTSFVLV6UW39y9lRqayOwXScGI+HQ1fZ3ACpDjUqX4Xbfxj3kPZMVmNSOchlIEooU5SfjCdzicl6iHRaLpOFmTXyYe6TuoWD0ojzJOpQjREY5JOm9wqMxijrMMPhNIgdAkySYdqVu+Y7wE5s2qd9fEm56cbXSkPFQ98AlvcWLFCY7kL/AZy8ZeB0eUqjlG0vqK+oZCetpS2N6WnF6Lrd7u7c+q2EMTVqrS61d7yOq5rYzB7NC5kmoVAqqVWsWtHgVLw/QeB2UZ00L4zPk1+jvaqcMyf6LCNzFEQo4lOKhCZiCiuk0NbFGbLrtRow6vbILXDysU66OwK4h5H2Z/kA48l5wX1BtC30tZkaz9zx6zLf8X8E8hYcGUuYqYgnXx4i1Fw53SFDuzR7DweeeLOYYxmJwPpMPIx7282N4H3qAla+eYNDjdYH8AWMq6aZJtjEKuSTe+Z2mEGT6GDTzWmzbQ8QxfVhko11JojZYTkSNvdG32CojeTOJIblYRzwGNaOJE5PzLe295ZLymOi/v8BFWBsaacBZObDpRj/zAc07hSLTUouNV8h9LyNZA3GQ3kuIvR8NnrJ1pMphIrrWiCHfaZzp1JMUAp6lw0oEyKoHDFaP0Bhoxy5CtJcnDTjIlGUjPmtbGGsQW2o1oOQ4kU9FFRbIx4itzGPJInNoDjsp3/7YD6g/XP0P28EKP9GDnefHnb2tN/QXagWero4v36eQTKDosDnV8uxykLKNAwx17l6bbK9w6v/jBxW+gAkb0+5FV34VH43NRRydJWuUD4Fd8PrhCzOl41FRhTK1OuRh0CkkSxZhTJigkCuERsAHWCwOlSY83vQ9SL5/CVDFi9TCfs393lM/wFoeTa6famCHEgg7Qy1GZOZdYlx4iCXBGcbZxgMr/orH9wABOMFUeLMlrXBNANV2i1lFppcOrQYjsEdxSJ/7Hkej1l9uGGrpLHmwGukZpAfYp/Oi357HxAYjD30Aeqy+e2er7a71xWw3oXHl8awVi74zo0DotUhKn2gxu0NR9I6cEcxTUlRvDN2Oocowoolsq0QFolULIqSqhWLMXr4zZdhVzWbZLfuO3n8z+jb35sm9pOlHXJy3alFQZ7L0hf3EW52FiM/PSTaxai8n9vUAa5QI2oFfx6uvwUNQ+7zfSg5Fkh+zgdcLPcQ2w/VCva4c+Z4PvgqrxM2vwnTmE1sFVDm6Wws91fegb93FFp/KnUeOkVDAA="></figure>
     </div>
-    <p class="cap">Illustration only. The board is drawn, the 93% confidence is a sample value, and no model runs on this page.</p>
+    <p class="cap">Results from our system for a good and a faulty version of the same board. Each red box is a defect it found.</p>
   </div>
 </div></header>
 
@@ -69,9 +60,13 @@ nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:
 .prob p+p{margin-top:14px}
 </style>
 <section class="band blue prob"><div class="in">
-  <h2>Checking boards by eye is slow and easy to get wrong</h2>
-  <div><p>Broken traces, shorts and stray copper are small, and one missed fault can ruin a finished circuit. Industrial optical inspection machines catch them, but electronics students, university labs and hobby workshops can’t usually afford one.</p>
-  <p>BoardScan does the same kind of check with parts a student already has. It also names the defect, so you know what to fix.</p></div>
+  <h2>Checking boards by eye takes time, and small defects are easily missed</h2>
+  <div><p>The result can also vary from one inspector to the next. BOARDScan gives every board the same check, against the same defect-free reference.</p></div>
+  </div><div class="in verd">
+    <div><h3>PCB manufacturers</h3><p>Checking boards after fabrication</p></div>
+    <div><h3>Assembly lines</h3><p>Screening boards before components are fitted</p></div>
+    <div><h3>Quality-control teams</h3><p>Supporting inspectors with a consistent check</p></div>
+    <div><h3>Prototyping labs</h3><p>Testing small batches of new boards</p></div>
 </div></section>
 
 <style>
@@ -86,15 +81,15 @@ nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:
 <section class="band" id="how"><div class="in">
   <h2>One photo, one verdict</h2>
   <div class="flow">
-    <div class="box"><h3>Board and webcam</h3><ul><li>A photo of a defect-free board is saved first as the reference.</li><li>The laptop webcam takes a picture of the board being checked.</li></ul></div>
-    <div class="arr"><b>→</b><span>Photo</span></div>
-    <div class="box main"><h3>Laptop</h3><ol><li>OpenCV compares the photo with the saved reference using <code>cv2.absdiff()</code>.</li><li>Everything that matches disappears, which leaves a difference image.</li><li>The difference image goes to the trained YOLO model.</li><li>YOLO marks each defect it finds, and the system decides PASS or FAIL.</li></ol></div>
-    <div class="arr"><b>→</b><span>PASS or FAIL</span></div>
-    <div class="box"><h3>ESP32</h3><ul><li>Gets the result from the laptop.</li><li>Uses an LED to signal it.</li></ul></div>
+    <div class="box"><h3>Laptop webcam</h3><ul><li>A defect-free reference image is already saved.</li><li>The webcam captures the board being inspected.</li></ul></div>
+    <div class="arr"><b>→</b><span>Test image</span></div>
+    <div class="box main"><h3>Laptop</h3><ol><li>Lines the test image up with the saved reference.</li><li>OpenCV takes the absolute difference with <code>cv2.absdiff()</code>.</li><li>The YOLO model looks for defect regions in the difference image.</li><li>The laptop decides PASS or FAIL.</li></ol></div>
+    <div class="arr"><b>→</b><span>PASS or FAIL over USB</span></div>
+    <div class="box"><h3>ESP32</h3><ul><li>Receives the result over USB serial.</li><li>Lights one LED on the breadboard for PASS and another for FAIL.</li></ul></div>
   </div>
   <div class="verd">
-    <div><h3>Pass</h3><p>YOLO finds no defects in the difference image.</p></div>
-    <div><h3>Fail</h3><p>YOLO finds at least one defect and names it.</p></div>
+    <div><h3>Pass</h3><p>YOLO detects nothing above the 0.40 confidence threshold.</p></div>
+    <div><h3>Fail</h3><p>YOLO detects at least one defect above the threshold.</p></div>
   </div>
 </div></section>
 
@@ -105,19 +100,19 @@ nav a:first-child{font:600 24px "Barlow Semi Condensed",sans-serif;margin-right:
 @media(max-width:760px){.ai{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band soft" id="ai"><div class="in">
-  <h2>OpenCV finds what changed, YOLO says which defect it is</h2>
+  <h2>OpenCV finds what changed, YOLO finds the defects</h2>
   <div class="ai">
     <ol>
-      <li>Comparing two photos only shows that something is different. It can’t say what the difference means.</li>
-      <li>So the difference image is passed to YOLOv8n, an object detection model trained to recognise PCB defects.</li>
-      <li>Good copper has already been subtracted, so the model can concentrate on what doesn’t match.</li>
-      <li>YOLO looks at the whole image in one pass and can find several defects at once.</li>
-      <li>For each one it gives a box around the spot, the defect name and how confident it is.</li>
+      <li>Subtracting the reference removes the copper that matches and leaves a difference image.</li>
+      <li>YOLOv8n, an object detection model, was trained on difference images made from DeepPCB image pairs.</li>
+      <li>It draws a bounding box around each defect region and gives a confidence score.</li>
+      <li>The six defect categories in DeepPCB were grouped into one class, called defect.</li>
+      <li>So BOARDScan shows where the faults are and how many there are, not which type each one is.</li>
     </ol>
     <dl class="nums">
-      <div><dt>YOLOv8n</dt><dd>the smallest YOLOv8 model, light enough for a laptop</dd></div>
-      <div><dt>1,500</dt><dd>image pairs in DeepPCB, the public dataset of defective and clean boards</dd></div>
-      <div><dt>6</dt><dd>defect types in DeepPCB: open, short, mouse bite, spur, spurious copper and pin-hole</dd></div>
+      <div><dt>YOLOv8n</dt><dd>the model, running on the laptop with our trained weights</dd></div>
+      <div><dt>640</dt><dd>input image size, in pixels</dd></div>
+      <div><dt>0.40</dt><dd>confidence threshold for counting a defect</dd></div>
     </dl>
   </div>
 </div></section>
@@ -130,26 +125,40 @@ table{border-collapse:collapse;width:100%;margin-top:30px}th,td{text-align:left;
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 11em}.stack td::before{content:attr(data-l);float:left;width:10.5em;margin-left:-11em;font-weight:400;color:var(--mute)}}
 </style>
 <section class="band res" id="results"><div class="in">
-  <h2>Results</h2>
-  <p>The YOLOv8n model is trained and working. Its mAP, precision and recall will be added here.</p>
-  <h3 class="sub">What it can’t do</h3>
+  <h2>1,500 DeepPCB images, split 70, 15 and 15 percent</h2>
+  <p>Each pair has a defect-free template and a test image with possible defects. A difference image is made from each pair, and bounding boxes mark where the defects are.</p>
+  <table><thead><tr><th>Used for</th><th>Images</th><th>Defect boxes</th></tr></thead><tbody>
+    <tr><td>Training</td><td>1,050</td><td>7,036</td></tr>
+    <tr><td>Validation</td><td>225</td><td>1,493</td></tr>
+    <tr><td>Testing</td><td>225</td><td>1,484</td></tr>
+  </tbody></table>
+  <h3 class="sub">What is working</h3>
   <div class="lim">
-    <div><h3>Very small defects</h3><p>A fault too small for the webcam to pick up won’t show in the difference image.</p></div>
-    <div><h3>Moved boards</h3><p>If the board, camera or lighting moves, good copper can show up as a difference.</p></div>
-    <div><h3>Mixed designs</h3><p>Each board design needs its own defect-free reference photo.</p></div>
+    <div><h3>Model</h3><p>YOLO is trained on the prepared dataset and tested offline on image pairs.</p></div>
+    <div><h3>Camera</h3><p>The laptop webcam is integrated for checking PCB images.</p></div>
+    <div><h3>Hardware</h3><p>The ESP32 is connected to the laptop, with PASS and FAIL LEDs on a breadboard.</p></div>
+  </div>
+  <h3 class="sub">Limits</h3>
+  <div class="lim">
+    <div><h3>One defect class</h3><p>It locates defects but doesn’t name the type.</p></div>
+    <div><h3>Whole sheet in view</h3><p>All four corner markers must be visible to the webcam.</p></div>
+    <div><h3>One reference per design</h3><p>Each board design needs its own defect-free image.</p></div>
   </div>
 </div></section>
 
 <style>
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 48px;margin-top:30px}
-.media{aspect-ratio:16/10;background:#17309f;border-radius:8px;display:grid;place-content:center;text-align:center;padding:20px;overflow:hidden}
-.media:has(img,video){padding:0;display:block}.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.st figure{margin:0}.st figcaption{margin-top:10px}
+.st video{display:block;width:100%;aspect-ratio:16/9;background:#17309f;border-radius:8px}
 .parts{margin-top:32px;font-size:19px;max-width:80ch}
 </style>
-<section class="band blue" id="station"><div class="in">
-  <h2>The station</h2>
-  <div class="st"><div class="media" id="photo">Photo of the station to be added</div><div class="media" id="video">Demo video to be added</div></div>
-  <p class="parts">A laptop with its webcam, an ESP32 and an LED.</p>
+<section class="band blue" id="demo"><div class="in">
+  <h2>See it working</h2>
+  <div class="st">
+    <figure><video src="demo-fail.mp4" controls playsinline preload="metadata"></video><figcaption>A faulty sheet of PCB A gives FAIL.</figcaption></figure>
+    <figure><video src="demo-pass.mp4" controls playsinline preload="metadata"></video><figcaption>The good sheet of PCB B gives PASS.</figcaption></figure>
+  </div>
+  <p class="parts">The demo uses printed PCB images with a marker in each corner. The hardware is a laptop with its webcam and an ESP32 with LEDs on a breadboard.</p>
 </div></section>
 
 <style>
@@ -162,77 +171,20 @@ footer{border-top:2px solid var(--ink)}footer .in{display:grid;gap:10px}
   <ul class="team" id="people"></ul>
 </div></section>
 <footer class="band" style="padding-block:32px"><div class="in">
-  <p>BoardScan is a course project for Artificial Intelligence (EC-210). <span id="repo"></span></p>
+  <p>BOARDScan is a course project for Artificial Intelligence (EC-210). <a href="https://github.com/naba652/boardscan">Code on GitHub</a></p>
   <p>Trained on the <a href="https://github.com/tangsanli5201/DeepPCB">DeepPCB dataset</a>, which is for research use only, from the paper “On-line PCB Defect Detector On A New PCB Defect Dataset”.</p>
 </div></footer>
 
 <script>
-/* ===== EDIT THIS PART =====
-   Put your photo and video in the same folder as this file, then type their names here.
-   Leave anything you don't have yet as ''. */
-const SITE = {
-  photo: '',   // e.g. 'station.jpg'
-  video: '',   // e.g. 'demo.mp4'
-  repo:  'https://github.com/naba652/boardscan',
-  team: [      // name, role, what they did
-    ['Haamia Farooq', 'Dataset', 'Preparing the defect images used for training'],
-    ['Valeeja Khurram', 'YOLO model', 'Training and testing YOLOv8n'],
-    ['Aliha Gilani', 'Vision pipeline', 'Webcam capture and comparison with the reference in OpenCV'],
-    ['Haroon Khalid', 'Embedded', 'ESP32 code, wiring and LED'],
-    ['Naba Raheel', 'Documentation', 'Report, project documents and website']
-  ]
-};
-/* ===== END OF EDIT PART ===== */
-{
-const $ = id => document.getElementById(id);
-const el = (tag, props) => Object.assign(document.createElement(tag), props);
-
-if (SITE.photo) $('photo').replaceChildren(el('img', {src: SITE.photo, alt: 'The BoardScan station'}));
-if (SITE.video) $('video').replaceChildren(el('video', {src: SITE.video, controls: true}));
-if (SITE.repo) $('repo').append(el('a', {href: SITE.repo, textContent: 'Code on GitHub'}));
-for (const [name, role, did] of SITE.team) {
-  const li = el('li', {});
-  li.append(el('h3', {textContent: role}), el('span', {textContent: name || 'Name to be added'}), el('div', {textContent: did}));
-  $('people').append(li);
-}
-
-/* The drawn board: traces, pads, and one shape per defect (add = extra copper, cut = missing copper) */
-const traces = ['M40 60H210L260 110H430L470 70H600', 'M40 110H180L230 160H600', 'M40 160H150L200 210H380L420 250H600', 'M40 210H120L170 260H340L380 300H600', 'M40 260H90L140 310H300L340 350H600', 'M40 360H250', 'M500 115H600', 'M465 205H600'];
-const pads = [[40,60],[40,110],[40,160],[40,210],[40,260],[40,360],[250,360],[600,70],[600,115],[600,160],[600,205],[600,250],[600,300],[600,350],[500,115],[465,205]];
-const defects = {
-  good: {t: 'Good board', at: [320, 160]},
-  open: {t: 'Open', at: [338, 160], cut: '<path d="M329 148L333 172H349L345 148Z"/>'},
-  short: {t: 'Short', at: [345, 135], add: '<path d="M339 108L352 108L349 135L353 163H338L342 135Z"/>'},
-  mousebite: {t: 'Mouse bite', at: [290, 212], cut: '<circle cx="290" cy="219" r="8"/>'},
-  spur: {t: 'Spur', at: [250, 244], add: '<path d="M238 256L247 232L254 233L263 256Z"/>'},
-  spurious: {t: 'Spurious copper', at: [480, 325], add: '<path d="M468 326Q470 315 482 317T493 326T480 334T468 326Z"/>'},
-  pinhole: {t: 'Pin-hole', at: [540, 70], cut: '<circle cx="540" cy="70" r="4"/>'}
-};
-const lcdName = {spurious: 'spurious', pinhole: 'pin-hole'};
-const copper = c => `<g fill="none" stroke="${c}" stroke-width="16" stroke-linejoin="round">${traces.map(d => `<path d="${d}"/>`).join('')}</g><g fill="${c}">${pads.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17"/>`).join('')}</g>`;
-const holes = pads.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#fff"/>`).join('');
-const scan = d => copper('#121213') + holes + `<g fill="#121213">${d.add || ''}</g><g fill="#fff">${d.cut || ''}</g>`;
-const diff = d => `<defs><mask id="cu" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="410">${copper('#fff')}</mask></defs><g opacity=".13">${copper('#121213')}${holes}</g><g fill="#d3141c">${d.add || ''}</g><g fill="#d3141c" mask="url(#cu)">${d.cut || ''}</g>`;
-const box = d => { const [x, y] = d.at; return `<rect x="${x - 30}" y="${y - 30}" width="60" height="60" fill="none" stroke="#d3141c" stroke-width="4"/>`; };
-const views = {reference: 'Good reference', scan: 'Scan', diff: 'Difference'};
-let cur = 'short', view = 'scan';
-
-function draw() {
-  const d = defects[cur], bad = cur !== 'good';
-  $('board').innerHTML = view === 'reference' ? scan({}) : (view === 'scan' ? scan(d) : diff(d)) + (bad ? box(d) : '');
-  $('board').setAttribute('aria-label', `${views[view]}, ${d.t.toLowerCase()}`);
-  $('lcd').textContent = bad ? `FAIL: ${lcdName[cur] || cur}\nconf 93%` : 'PASS\nBoard OK';
-  const [x, y] = d.at;
-  for (const [id, s] of [['p1', scan({})], ['p2', scan(d)]]) { $(id).setAttribute('viewBox', `${x - 32} ${y - 32} 64 64`); $(id).innerHTML = s; }
-  for (const b of document.querySelectorAll('.bar button')) b.setAttribute('aria-pressed', b.dataset.k === cur || b.dataset.k === view);
-}
-const buttons = (id, items, pick) => {
-  for (const [k, t] of items) { const b = el('button', {type: 'button', textContent: t, onclick: () => { pick(k); draw(); }}); b.dataset.k = k; $(id).append(b); }
-};
-buttons('views', Object.entries(views), k => { view = k; });
-buttons('defects', Object.entries(defects).map(([k, d]) => [k, d.t]), k => { cur = k; if (view === 'reference') view = 'scan'; });
-draw();
-}
+/* Team: name, area, contribution */
+const team = [
+  ['Haamia Farooq', 'Dataset', 'Finding, collecting and preprocessing the dataset, reviewing annotations and preparing it for YOLO training'],
+  ['Valeeja Khurram', 'YOLO model', 'Configuring, training, validating and evaluating YOLOv8n'],
+  ['Aliha Gillani', 'Vision pipeline', 'Image alignment, comparison with the reference, difference images and the detection workflow'],
+  ['Mohammad Haroon', 'Embedded system', 'ESP32 programming, breadboard circuit, serial communication and PASS/FAIL LEDs'],
+  ['Naba Raheel', 'Build and documentation', 'Website design and development, and documenting the system’s features and results']
+];
+document.getElementById('people').innerHTML = team.map(([n, a, d]) => '<li><h3>' + a + '</h3><span>' + n + '</span><div>' + d + '</div></li>').join('');
 </script>
 </body>
 </html>
